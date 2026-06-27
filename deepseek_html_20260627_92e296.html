@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Explore Italy · Premium Travel</title>
+  <!-- Font Awesome (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Cinzel & Inter for luxury feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,300&display=swap" rel="stylesheet">
+  <style>
+    /* reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #faf7f2;
+      color: #1e1e1e;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ----- premium header / nav ----- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      background: rgba(255, 252, 248, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      transition: all 0.3s ease;
+    }
+
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #1e1e1e;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .logo i {
+      color: #b8860b;
+      font-size: 1.6rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      color: #2c2c2c;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.2rem;
+    }
+    .nav-links a:hover {
+      color: #b8860b;
+      border-bottom-color: #b8860b;
+    }
+
+    .lang-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #f0ebe4;
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+    .lang-toggle span {
+      cursor: pointer;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      transition: 0.2s;
+    }
+    .lang-toggle .active {
+      background: #1e1e1e;
+      color: #fff;
+    }
+
+    /* ----- hero cinematic ----- */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 92vh;
+      background: linear-gradient(145deg, #0b0a0a 0%, #1a1a1a 100%);
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900"><rect fill="%231a1a1a" width="1440" height="900"/><circle cx="200" cy="150" r="400" fill="%23b8860b" opacity="0.08"/><circle cx="1200" cy="700" r="500" fill="%23b8860b" opacity="0.06"/></svg>');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      padding: 4rem 2rem 5rem;
+      margin-bottom: 2rem;
+      border-radius: 0 0 40px 40px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(184,134,11,0.15) 0%, transparent 70%);
+      pointer-events: none;
+      border-radius: 0 0 40px 40px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 820px;
+      animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-content h1 {
+      font-size: clamp(3.2rem, 12vw, 6.2rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.5);
+    }
+    .hero-content h1 i {
+      color: #e6b422;
+      font-size: 0.8em;
+    }
+    .hero-content .subhead {
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: rgba(255,255,240,0.8);
+      margin-top: 1.2rem;
+      font-style: italic;
+      letter-spacing: 0.03em;
+      max-width: 600px;
+      backdrop-filter: blur(2px);
+    }
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #b8860b;
+      border: none;
+      padding: 1rem 2.8rem;
+      border-radius: 60px;
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #fff;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 12px 30px rgba(184,134,11,0.35);
+    }
+    .btn-primary:hover {
+      background: #d4a017;
+      transform: scale(1.03);
+      box-shadow: 0 16px 40px rgba(184,134,11,0.5);
+    }
+    .btn-outline-light {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,240,0.5);
+      padding: 1rem 2.8rem;
+      border-radius: 60px;
+      font-weight: 500;
+      color: #fff;
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+    .btn-outline-light:hover {
+      background: rgba(255,255,240,0.1);
+      border-color: #fff;
+      transform: scale(1.02);
+    }
+
+    /* destinations grid - premium cards */
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin: 3rem 0 0.5rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .section-title i {
+      color: #b8860b;
+      font-size: 2rem;
+    }
+    .section-sub {
+      font-size: 1.1rem;
+      color: #5a5a5a;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      border-left: 3px solid #b8860b;
+      padding-left: 1.2rem;
+    }
+
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.2rem;
+      margin: 2rem 0 4rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.05);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid rgba(0,0,0,0.02);
+      backdrop-filter: blur(2px);
+      transform: translateY(0);
+    }
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.10);
+    }
+    .card-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      transition: 0.4s;
+    }
+    .card-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.3), transparent 60%);
+    }
+    .card-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(6px);
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .card-body {
+      padding: 1.6rem 1.8rem 2rem;
+    }
+    .card-body h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .card-body .location {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: #7a6a5a;
+      font-size: 0.85rem;
+      font-weight: 400;
+      margin-bottom: 0.6rem;
+    }
+    .card-body p {
+      color: #3d3d3d;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      font-weight: 300;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.2rem;
+      border-top: 1px solid #ece7e0;
+      padding-top: 1rem;
+    }
+    .card-footer span {
+      font-weight: 500;
+      color: #b8860b;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+    .card-footer i {
+      color: #b8860b;
+      font-size: 0.9rem;
+    }
+
+    /* interactive map placeholder (cinematic) */
+    .map-section {
+      background: #1a1714;
+      border-radius: 40px;
+      padding: 3rem 2.5rem;
+      margin: 3rem 0 4rem;
+      color: #fff;
+      background-image: radial-gradient(circle at 20% 30%, #2f281e, #0e0c0a 80%);
+      box-shadow: inset 0 0 0 1px rgba(255,215,140,0.1);
+      position: relative;
+    }
+    .map-section h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .map-section h2 i {
+      color: #e6b422;
+    }
+    .map-placeholder {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      gap: 2rem;
+    }
+    .map-pin-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2rem;
+    }
+    .map-pin {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255,255,240,0.06);
+      padding: 0.4rem 1.2rem 0.4rem 0.8rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,215,140,0.15);
+      font-size: 0.9rem;
+    }
+    .map-pin i {
+      color: #e6b422;
+      font-size: 1rem;
+    }
+    .map-pin small {
+      opacity: 0.7;
+      font-weight: 300;
+      margin-left: 0.2rem;
+    }
+    .map-italy-svg {
+      font-size: 4.5rem;
+      opacity: 0.2;
+      letter-spacing: 4px;
+      font-weight: 200;
+    }
+
+    /* multilingual testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0 3rem;
+    }
+    .testimonial {
+      background: #fff;
+      border-radius: 28px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.02);
+      border: 1px solid #f0ebe4;
+    }
+    .testimonial i {
+      color: #b8860b;
+      font-size: 1.2rem;
+      opacity: 0.5;
+      margin-bottom: 0.5rem;
+    }
+    .testimonial p {
+      font-weight: 300;
+      font-style: italic;
+      color: #2e2e2e;
+      line-height: 1.6;
+    }
+    .testimonial .attribution {
+      margin-top: 1rem;
+      font-weight: 500;
+      color: #1e1e1e;
+      font-size: 0.9rem;
+    }
+    .testimonial .attribution small {
+      font-weight: 300;
+      color: #7a6a5a;
+      display: block;
+    }
+
+    /* footer */
+    .footer {
+      border-top: 1px solid #e0d8ce;
+      padding: 3rem 0 2rem;
+      margin-top: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      color: #3d3d3d;
+    }
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    .footer-logo i {
+      color: #b8860b;
+    }
+    .footer-links {
+      display: flex;
+      gap: 2.5rem;
+      font-weight: 400;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: #3d3d3d;
+      transition: 0.2s;
+    }
+    .footer-links a:hover {
+      color: #b8860b;
+    }
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #8a7a6a;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e8e0d6;
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .navbar {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        padding: 1rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+        font-size: 0.8rem;
+        flex-wrap: wrap;
+      }
+      .lang-toggle {
+        font-size: 0.7rem;
+      }
+      .hero {
+        min-height: 70vh;
+        padding: 2rem 1.2rem;
+      }
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+      .section-title {
+        font-size: 2.2rem;
+      }
+      .map-section {
+        padding: 2rem 1.2rem;
+      }
+      .map-pin-grid {
+        gap: 0.6rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero-cta .btn-primary, .hero-cta .btn-outline-light {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+      .footer-links {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+    }
+
+    /* small interactivity for demo */
+    .lang-toggle span:not(.active):hover {
+      background: #d8d0c4;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <a href="#" class="logo"><i class="fas fa-italy"></i> Explore Italy</a>
+  <div class="nav-links">
+    <a href="#">Destinations</a>
+    <a href="#">Experiences</a>
+    <a href="#">Map</a>
+    <a href="#">Journal</a>
+  </div>
+  <div class="lang-toggle">
+    <span class="active" id="langEN">EN</span>
+    <span id="langIT">IT</span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>La <i>Dolce</i> Vita<br> awaits.</h1>
+    <div class="subhead">From the Alps to the Mediterranean · discover every legendary destination.</div>
+    <div class="hero-cta">
+      <button class="btn-primary"><i class="fas fa-map-pin" style="margin-right: 10px;"></i> Explore</button>
+      <button class="btn-outline-light"><i class="fas fa-play-circle" style="margin-right: 8px;"></i> Watch film</button>
+    </div>
+  </div>
+</section>
+
+<!-- Main container -->
+<div class="container">
+
+  <!-- Destinations -->
+  <div class="section-title"><i class="fas fa-flag"></i> Iconic destinations</div>
+  <div class="section-sub">Cinque Terre, Rome, Florence, Venice & beyond — curated for the discerning traveller.</div>
+
+  <div class="destination-grid">
+    <!-- card 1 -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 260%22><rect fill=%22%233d2f1f%22 width=%22400%22 height=%22260%22/><circle cx=%22120%22 cy=%22100%22 r=%2280%22 fill=%22%23b8860b%22 opacity=%220.3%22/><circle cx=%22300%22 cy=%22180%22 r=%2260%22 fill=%22%23d4a017%22 opacity=%220.2%22/></svg>');">
+        <span class="card-badge"><i class="fas fa-star"></i>  Must-see</span>
+      </div>
+      <div class="card-body">
+        <h3>Rome</h3>
+        <div class="location"><i class="fas fa-map-marker-alt"></i> Lazio</div>
+        <p>Eternal city, where ancient history and modern vibrancy collide. The Colosseum, Vatican, and Trastevere.</p>
+        <div class="card-footer">
+          <span><i class="fas fa-utensils"></i> 450+ restaurants</span>
+          <i class="fas fa-chevron-right"></i>
+        </div>
+      </div>
+    </div>
+    <!-- card 2 -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 260%22><rect fill=%22%232b4a5e%22 width=%22400%22 height=%22260%22/><circle cx=%22250%22 cy=%22120%22 r=%2290%22 fill=%22%23b8860b%22 opacity=%220.25%22/><circle cx=%22100%22 cy=%22200%22 r=%2250%22 fill=%22%23d4a017%22 opacity=%220.2%22/></svg>');">
+        <span class="card-badge"><i class="fas fa-water"></i>  Coastal</span>
+      </div>
+      <div class="card-body">
+        <h3>Venice</h3>
+        <div class="location"><i class="fas fa-map-marker-alt"></i> Veneto</div>
+        <p>Floating city of canals, bridges, and timeless romance. St. Mark's, gondola rides, and carnival magic.</p>
+        <div class="card-footer">
+          <span><i class="fas fa-ship"></i> 120+ gondolas</span>
+          <i class="fas fa-chevron-right"></i>
+        </div>
+      </div>
+    </div>
+    <!-- card 3 -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 260%22><rect fill=%22%233b5e3b%22 width=%22400%22 height=%22260%22/><circle cx=%22320%22 cy=%2250%22 r=%2270%22 fill=%22%23b8860b%22 opacity=%220.25%22/><circle cx=%2260%22 cy=%22190%22 r=%2255%22 fill=%22%23d4a017%22 opacity=%220.2%22/></svg>');">
+        <span class="card-badge"><i class="fas fa-wine-glass-alt"></i>  Tuscan</span>
+      </div>
+      <div class="card-body">
+        <h3>Florence</h3>
+        <div class="location"><i class="fas fa-map-marker-alt"></i> Tuscany</div>
+        <p>Renaissance cradle, Michelangelo's David, the Duomo, and the finest wine & art in the world.</p>
+        <div class="card-footer">
+          <span><i class="fas fa-palette"></i> 70+ galleries</span>
+          <i class="fas fa-chevron-right"></i>
+        </div>
+      </div>
+    </div>
+    <!-- card 4 -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 260%22><rect fill=%22%234d3e2e%22 width=%22400%22 height=%22260%22/><circle cx=%22180%22 cy=%22100%22 r=%2280%22 fill=%22%23b8860b%22 opacity=%220.3%22/><circle cx=%22350%22 cy=%22160%22 r=%2260%22 fill=%22%23d4a017%22 opacity=%220.2%22/></svg>');">
+        <span class="card-badge"><i class="fas fa-mountain"></i>  Alpine</span>
+      </div>
+      <div class="card-body">
+        <h3>Dolomites</h3>
+        <div class="location"><i class="fas fa-map-marker-alt"></i> Trentino</div>
+        <p>Dramatic peaks, sheer cliffs, and world-class skiing. A UNESCO wonder for adventurers.</p>
+        <div class="card-footer">
+          <span><i class="fas fa-hiking"></i> 200+ trails</span>
+          <i class="fas fa-chevron-right"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- interactive map section (cinematic) -->
+  <div class="map-section">
+    <h2><i class="fas fa-map-marked-alt"></i> Interactive Italy</h2>
+    <div class="map-placeholder">
+      <div class="map-pin-grid">
+        <div class="map-pin"><i class="fas fa-map-pin"></i> Rome <small>· heart</small></div>
+        <div class="map-pin"><i class="fas fa-map-pin"></i> Milan <small>· fashion</small></div>
+        <div class="map-pin"><i class="fas fa-map-pin"></i> Naples <small>· pizza</small></div>
+        <div class="map-pin"><i class="fas fa-map-pin"></i> Sicily <small>· mediterranean</small></div>
+        <div class="map-pin"><i class="fas fa-map-pin"></i> Turin <small>· chocolate</small></div>
+        <div class="map-pin"><i class="fas fa-map-pin"></i> Genoa <small>· maritime</small></div>
+      </div>
+      <div class="map-italy-svg"><i class="fas fa-map"></i> 🗺️</div>
+    </div>
+    <p style="margin-top: 1.5rem; opacity:0.6; font-weight:300; letter-spacing:0.04em; border-top:1px solid rgba(255,215,140,0.1); padding-top:1.2rem;">
+      <i class="fas fa-arrows-alt"></i> Drag, zoom & discover · 20 regions, 58 UNESCO sites
+    </p>
+  </div>
+
+  <!-- multilingual testimonials -->
+  <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;">
+    <div class="section-title" style="margin-top:0;"><i class="fas fa-quote-right"></i> Voices of Italy</div>
+    <span style="color:#7a6a5a; font-weight:300; font-style:italic; padding-right:0.5rem;">🇮🇹 · 🇬🇧</span>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial">
+      <i class="fas fa-quote-left"></i>
+      <p>"Roma è una poesia vivente. Ogni angolo racconta una storia."</p>
+      <div class="attribution">— Elena R. <small>Roma, Italia</small></div>
+    </div>
+    <div class="testimonial">
+      <i class="fas fa-quote-left"></i>
+      <p>"Venice feels like a dream you never want to wake from. The light, the water, the silence."</p>
+      <div class="attribution">— James K. <small>London, UK</small></div>
+    </div>
+    <div class="testimonial">
+      <i class="fas fa-quote-left"></i>
+      <p>"La Toscana è il cuore verde dell'Italia. Ogni collina è un dipinto."</p>
+      <div class="attribution">— Sofia M. <small>Firenze, Italia</small></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="container footer">
+  <div class="footer-logo"><i class="fas fa-italy"></i> Explore Italy</div>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Press</a>
+    <a href="#">Privacy</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Explore Italy · Cinematic travel experiences · <i class="fas fa-globe-europe"></i> 
+  </div>
+</footer>
+
+<!-- tiny script for language toggle demo (cosmetic) -->
+<script>
+  (function() {
+    const en = document.getElementById('langEN');
+    const it = document.getElementById('langIT');
+    const toggle = (active, inactive) => {
+      active.classList.add('active');
+      inactive.classList.remove('active');
+    };
+    en.addEventListener('click', function(e) {
+      if (!this.classList.contains('active')) {
+        toggle(this, it);
+        // subtle feedback: change hero subhead (cosmetic)
+        document.querySelector('.subhead').innerHTML = 'From the Alps to the Mediterranean · discover every legendary destination.';
+      }
+    });
+    it.addEventListener('click', function(e) {
+      if (!this.classList.contains('active')) {
+        toggle(this, en);
+        document.querySelector('.subhead').innerHTML = 'Dalle Alpi al Mediterraneo · scopri ogni meta leggendaria.';
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
